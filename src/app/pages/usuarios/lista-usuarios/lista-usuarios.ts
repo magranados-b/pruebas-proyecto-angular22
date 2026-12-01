@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, Signal, signal, viewChild, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, Signal, signal, viewChild, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -38,6 +38,7 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
     Breadcrumb
 ],
   templateUrl: './lista-usuarios.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './lista-usuarios.scss',
 })
 export class ListaUsuarios implements OnInit {

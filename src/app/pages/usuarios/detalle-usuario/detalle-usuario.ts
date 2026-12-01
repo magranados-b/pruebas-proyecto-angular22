@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -31,6 +31,7 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
     Breadcrumb
   ],
   templateUrl: './detalle-usuario.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './detalle-usuario.scss',
 })
 export class DetalleUsuario {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 import { MatDividerModule } from '@angular/material/divider';
@@ -11,6 +11,7 @@ import { MatDividerModule } from '@angular/material/divider';
     Breadcrumb
   ],
   templateUrl: './lista-productos.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './lista-productos.scss',
 })
 export class ListaProductos {

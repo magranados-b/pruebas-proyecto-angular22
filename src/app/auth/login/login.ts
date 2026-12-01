@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -16,7 +16,6 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   imports: [
-    CommonModule,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -24,7 +23,7 @@ import { Router } from '@angular/router';
     MatIconModule,
     MatProgressSpinner,
     ReactiveFormsModule
-  ],
+],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

@@ -14,7 +14,7 @@ import { Users, User } from '../../../interfaces/users';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { debounceTime, Subject } from 'rxjs';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from "@angular/router";
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DeleteUser } from '../../../interfaces/delete-user';
@@ -23,7 +23,6 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
 @Component({
   selector: 'app-lista-usuarios',
   imports: [
-    CommonModule,
     MatTableModule,
     MatCardModule,
     MatButtonModule,
@@ -37,7 +36,7 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
     MatProgressSpinner,
     RouterLink,
     Breadcrumb
-  ],
+],
   templateUrl: './lista-usuarios.html',
   styleUrl: './lista-usuarios.scss',
 })

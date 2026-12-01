@@ -1,0 +1,26 @@
+<mat-toolbar>
+  <button matIconButton class="example-icon" aria-label="Botón de menú" (click)="onMenuClick()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Administrador</span>
+  <span class="example-spacer"></span>
+  <button matIconButton [matMenuTriggerFor]="menu" class="example-icon" aria-label="Botón de configuración">
+    <mat-icon>settings</mat-icon>
+  </button>
+</mat-toolbar>
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>format_paint</mat-icon>
+    <mat-slide-toggle [checked]="checked()" (change)="onToggleChange($event)">
+      @if (checked()) {
+      <span>Dark Mode</span>
+      } @else {
+      <span>Light Mode</span>
+      }
+    </mat-slide-toggle>
+  </button>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Cerrar sesión</span>
+  </button>
+</mat-menu>

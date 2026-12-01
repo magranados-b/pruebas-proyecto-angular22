@@ -1,0 +1,28 @@
+.module-card {
+  width: 100%;
+  min-height: calc(100vh - 112px);
+  padding: 28px 32px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.module-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface);
+}
+
+.module-header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}

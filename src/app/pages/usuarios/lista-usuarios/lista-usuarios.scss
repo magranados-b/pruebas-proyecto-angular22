@@ -1,0 +1,138 @@
+.module-card {
+  width: 100%;
+  min-height: calc(100vh - 112px);
+  padding: 28px 32px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.module-header h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface);
+}
+
+.module-header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.filters {
+  padding: 24px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface);
+}
+
+.section-header span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.filters-form {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.filters-form mat-form-field {
+  width: 260px;
+}
+
+.table-section {
+  padding-top: 24px;
+}
+
+.table-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.mat-column-edit {
+  width: 32px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.mat-column-delete {
+  width: 32px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.mat-column-detail {
+  width: 32px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.mat-table-container {
+  position: relative;
+}
+
+.mat-table-table-container {
+  position: relative;
+  min-height: 200px;
+  max-height: 400px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.mat-table-loading-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 56px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mat-table-rate-limit-reached {
+  max-width: 360px;
+  text-align: center;
+}
+
+.delete, .update, .detail {
+  cursor: pointer;
+}

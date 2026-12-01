@@ -1,0 +1,40 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <div class="login-header">
+      <h1>Bienvenido</h1>
+      <p>Inicia sesión para continuar</p>
+    </div>
+    <form [formGroup]="loginForm" (submit)="login()">
+      <mat-form-field appearance="outline">
+        <mat-label>Usuario</mat-label>
+        <input matInput type="text" placeholder="Usuario" formControlName="username">
+        <mat-icon matSuffix>account_circle</mat-icon>
+        @if (loginForm.controls['username'].hasError('required')) {
+        <mat-error>Ingresa un usuario</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="password">
+        <mat-icon matSuffix>lock</mat-icon>
+        @if (loginForm.controls['password'].hasError('required')) {
+        <mat-error>Ingresa una contraseña</mat-error>
+        }
+      </mat-form-field>
+      <button matButton="filled" type="submit" class="login-button" [disabled]="loading()">
+        @if (loading()) {
+        <mat-progress-spinner mode="indeterminate" diameter="20">
+        </mat-progress-spinner>
+        } @else {
+        Iniciar sesión
+        }
+      </button>
+    </form>
+    @if (loginError()) {
+    <div class="login-error">
+      <mat-icon>error</mat-icon>
+      <span>{{ loginError() }}</span>
+    </div>
+    }
+  </mat-card>
+</div>

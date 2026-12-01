@@ -1,0 +1,29 @@
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.breadcrumb a {
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--mat-sys-primary);
+}
+
+.breadcrumb mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+.breadcrumb span {
+  color: #374151;
+  font-weight: 500;
+}

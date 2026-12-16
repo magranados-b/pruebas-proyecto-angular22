@@ -1,9 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { User } from '../interfaces/user';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class DataManagerService {
 
   public setSessionStorageTheme(checked: boolean): void {

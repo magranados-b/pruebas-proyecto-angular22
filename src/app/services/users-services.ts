@@ -1,14 +1,12 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { User, Users } from '../interfaces/users';
 import { environment } from '../../environments/environment';
 import { UserForm } from '../interfaces/user-form';
 import { DeleteUser } from '../interfaces/delete-user';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class UsersServices {
   private http: HttpClient = inject<HttpClient>(HttpClient);
 

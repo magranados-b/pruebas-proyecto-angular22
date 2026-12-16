@@ -35,7 +35,7 @@ export const routes: Routes = [
       },
       {
         path: 'products',
-        loadComponent: () => import('./pages/productos/lista-productos/lista-productos').then((m) => m.ListaProductos),
+        loadComponent: () => import('./pages/productos/pages/lista-productos/lista-productos').then((m) => m.ListaProductos),
       },
     ]
   },

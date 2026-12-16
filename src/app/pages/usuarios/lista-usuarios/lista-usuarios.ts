@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, Signal, signal, viewChild, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, OnInit, Signal, signal, viewChild, WritableSignal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -14,7 +14,6 @@ import { Users, User } from '../../../interfaces/users';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { debounceTime, Subject } from 'rxjs';
-
 import { RouterLink } from "@angular/router";
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DeleteUser } from '../../../interfaces/delete-user';
@@ -38,7 +37,6 @@ import { Breadcrumb } from '../../../shared/breadcrumb/breadcrumb';
     Breadcrumb
 ],
   templateUrl: './lista-usuarios.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './lista-usuarios.scss',
 })
 export class ListaUsuarios implements OnInit {

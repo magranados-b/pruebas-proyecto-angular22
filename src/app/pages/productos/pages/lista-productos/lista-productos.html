@@ -1,0 +1,94 @@
+<mat-card class="module-card">
+  <app-breadcrumb></app-breadcrumb>
+  <div class="module-header">
+    <div>
+      <h1>Productos</h1>
+      <p>Administra y consulta los productos de la aplicación.</p>
+    </div>
+  </div>
+  <mat-divider />
+  <section class="filters">
+    <div class="section-header">
+      <div>
+        <h2>Filtros</h2>
+        <span>Filtra los productos por diferentes criterios.</span>
+      </div>
+    </div>
+  </section>
+  <mat-divider />
+  <section class="table-section">
+    <div class="section-header">
+      <div>
+        <h2>Listado de productos</h2>
+        <span>{{ total() }} productos encontrados</span>
+      </div>
+    </div>
+    <div class="mat-table-container">
+      @if (loading() || error()) {
+        <div class="mat-table-loading-shade">
+          @if (loading()) {
+            <mat-spinner></mat-spinner>
+          }
+          @if (error()) {
+            <div class="mat-table-rate-limit-reached">
+              {{ error() }}
+            </div>
+          }
+        </div>
+      }
+      <div class="mat-table-table-container">
+        <table mat-table [dataSource]="products()">
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <td mat-cell *matCellDef="let element">{{ element.title }}</td>
+          </ng-container>
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef>Price</th>
+            <td mat-cell *matCellDef="let element">{{ element.price }}</td>
+          </ng-container>
+          <ng-container matColumnDef="stock">
+            <th mat-header-cell *matHeaderCellDef>Stock</th>
+            <td mat-cell *matCellDef="let element">{{ element.stock }}</td>
+          </ng-container>
+          <ng-container matColumnDef="edit">
+            <th mat-header-cell *matHeaderCellDef>
+              <strong>Editar</strong>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <mat-icon class="update" matSuffix>edit</mat-icon>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="delete">
+            <th mat-header-cell *matHeaderCellDef>
+              <strong>Eliminar</strong>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <mat-icon class="delete" matSuffix (click)="deleteProducto(element.id)">delete</mat-icon>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="detail">
+            <th mat-header-cell *matHeaderCellDef>
+              <strong>Detalle</strong>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <mat-icon class="detail" matSuffix>visibility</mat-icon>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="total()"
+        [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+        aria-label="Select page of periodic elements"
+        [disabled]="error() !== null"
+      >
+      </mat-paginator>
+    </div>
+  </section>
+</mat-card>
+

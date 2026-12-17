@@ -9,9 +9,6 @@ import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth-interceptor';
 import { provideStore } from '@ngrx/store';
-import { provideEffects } from '@ngrx/effects';
-import { productsReducer } from './pages/productos/store/productos.reducer';
-import { ProductsEffects } from './pages/productos/store/productos.effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { productsFeature } from './pages/productos/store/productos.selectors';
 import { provideServiceWorker } from '@angular/service-worker';
@@ -25,7 +22,7 @@ export const appConfig: ApplicationConfig = {
     provideStore({
       [productsFeature.name]: productsFeature.reducer,
     }),
-    provideEffects(ProductsEffects),
+    // provideEffects(ProductsEffects),
     provideStoreDevtools({
       name: 'pruebas-proyecto',
       maxAge: 25,

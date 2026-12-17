@@ -1,7 +1,23 @@
 <mat-card class="module-card">
   <div class="module-header">
     <div>
-      <h1>Home</h1>
+      <h2>WebSocket Demo</h2>
+
+      <p>Conectado: {{ websocket.isConnected() }}</p>
+
+      <input #messageInput type="text" placeholder="Escribe un mensaje" />
+
+      <button (click)="websocket.connect()">Conectar</button>
+
+      <button (click)="websocket.sendMessage(messageInput.value)">Enviar</button>
+
+      <button (click)="websocket.disconnect()">Desconectar</button>
+
+      <h3>Mensajes recibidos</h3>
+
+      @for (message of websocket.messages(); track $index) {
+        <p>{{ message }}</p>
+      }
     </div>
   </div>
 </mat-card>

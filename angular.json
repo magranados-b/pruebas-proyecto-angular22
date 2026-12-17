@@ -75,7 +75,12 @@
           "builder": "@angular/build:extract-i18n"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "coverage": true,
+            "coverageReporters": ["text", "lcov"]
+          }
         }
       }
     }
